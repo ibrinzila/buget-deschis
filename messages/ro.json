@@ -72,7 +72,7 @@
       },
       "methodology": {
         "title": "Metodologie",
-        "desc": "Patru surse oficiale, zero scraping. Clasificare funcțională COFOG, standard OCDS 1.1."
+        "desc": "Proveniență din raftul CKAN și registrul Civic Commons, plus cifre COFOG și achiziții OCDS 1.1."
       }
     },
     "citizen": {
@@ -271,12 +271,13 @@
     "source": "Sursă: MTender API (OCDS 1.1) · Actualizat zilnic la 04:00 EEST"
   },
   "about": {
-    "kicker": "Platformă / §04 · Despre",
+    "kicker": "Platformă / §05 · Despre",
     "titlePre": "De ce",
     "titleEm": "transparența",
     "titlePost": "bugetară nu e un lux.",
     "subtitle": "E un drept fundamental. Fiecare cetățean plătește pentru acest buget — prin impozit, prin TVA, prin muncă. E drept elementar să știe unde merg banii.",
     "ctaMethodology": "Citește metodologia →",
+    "ctaCatalogue": "Deschide catalogul de date →",
     "ctaCohesion": "Cohesion Lab ↗",
     "mission": {
       "eyebrow": "Misiune",
@@ -285,37 +286,43 @@
     },
     "sources": {
       "eyebrow": "Surse de date",
-      "title": "Patru surse oficiale, zero scraping.",
-      "mtender": {
-        "title": "MTender",
-        "site": "e-procurement.gov.md",
-        "desc": "Sistem național de achiziții electronice. Conformitate OCDS 1.1. Actualizări zilnice via API oficial.",
-        "format": "JSON, XML, CSV"
-      },
-      "mof": {
-        "title": "Ministerul Finanțelor",
-        "site": "mf.gov.md",
-        "desc": "Date lunare de execuție bugetară, Legea bugetului de stat, Bugetul Cetățeanului.",
-        "format": "PDF, XLSX → parsed"
-      },
-      "boost": {
-        "title": "BOOST Moldova",
-        "site": "datacatalog.worldbank.org",
-        "desc": "Baza de date World Bank de cheltuieli publice cu clasificare multidimensională.",
-        "format": "CSV, STATA"
-      },
-      "ccrm": {
-        "title": "Curtea de Conturi",
-        "site": "ccrm.md",
-        "desc": "Rapoarte de audit financiar și de conformitate pentru instituțiile publice.",
-        "format": "PDF → extracted"
+      "title": "Cataloage oficiale, cu proveniență.",
+      "lead": "Instantaneu la compilare: {datasets} seturi de date bugetare și de achiziții din raftul CKAN CohesionLab, legate de {registry} surse din registrul Civic Commons. Cifrele agregate ale bugetului de stat rămân neschimbate.",
+      "registryId": "REGISTRU",
+      "access": "Acces",
+      "asOf": "La data",
+      "official": "Sursa oficială",
+      "hfMirror": "Oglindă Hugging Face",
+      "noOfficialUrl": "Niciun URL oficial înregistrat",
+      "browseCatalogue": "Deschide catalogul de date →",
+      "items": {
+        "ckan-shelf": {
+          "title": "Raft CKAN",
+          "desc": "Catalog parquet normalizat cu pachetele și resursele dataset.gov.md, curatoriat de CohesionLab."
+        },
+        "dataset-gov": {
+          "title": "dataset.gov.md",
+          "desc": "Portalul național de date deschise. API CKAN oficial și paginile fiecărui set publicat."
+        },
+        "budget": {
+          "title": "Buget",
+          "desc": "Tabele de execuție ale bugetului de stat și ale Ministerului Finanțelor, folosite pentru cifrele agregate."
+        },
+        "procurement": {
+          "title": "Achiziții",
+          "desc": "Publicații de achiziții publice, inclusiv înregistrările MTender / OCDS din exploratorul de achiziții."
+        },
+        "ccrm": {
+          "title": "Curtea de Conturi",
+          "desc": "Rapoarte de audit financiar și de conformitate pentru instituțiile publice."
+        }
       }
     },
     "methodology": {
       "eyebrow": "Metodologie",
       "title": "Cum procesăm datele.",
       "step1Title": "Colectare",
-      "step1": "Datele sunt preluate automat via API-uri oficiale. Nu scraping — doar surse agreate.",
+      "step1": "Metadatele catalogului sunt preluate la compilare din raftul CKAN public și din registrul Civic Commons. Cifrele bugetare agregate și instantaneele MTender rămân pe fluxurile existente.",
       "step2Title": "Normalizare",
       "step2": "Clasificare funcțională COFOG (ONU). Monedă MDL curentă, fără ajustare de inflație.",
       "step3Title": "Validare",
@@ -329,8 +336,53 @@
       "body": "Sursa platformei e publicată pe GitHub sub licență EUPL-1.2 (European Union Public Licence). Datele — sub CC0. Contribuțiile sunt bine-venite.",
       "github": "GitHub · buget-deschis",
       "license": "Licență EUPL-1.2",
-      "issues": "Issues & roadmap"
+      "issues": "Issues & roadmap",
+      "ckanShelf": "Hugging Face · raft CKAN",
+      "registry": "Hugging Face · registru Civic Commons"
     }
+  },
+  "openData": {
+    "kicker": "Platformă / §04 · Date deschise",
+    "titlePre": "Seturi de date",
+    "titleEm": "bugetare și de achiziții",
+    "titlePost": ", cu proveniență.",
+    "subtitle": "{datasets} seturi și {resources} resurse de pe biroul budget_finance_civic al raftului CKAN Moldova, filtrate la publicații bugetare și de achiziții.",
+    "stats": {
+      "datasets": "Seturi",
+      "datasetsSub": "buget / achiziții",
+      "resources": "Resurse",
+      "resourcesSub": "fișiere pe dataset.gov.md",
+      "desk": "Birou",
+      "deskSub": "filtru raft CKAN",
+      "registry": "Registru",
+      "registrySub": "surse Civic Commons"
+    },
+    "search": {
+      "placeholder": "Caută după titlu, instituție, etichetă, format sau ID de registru…",
+      "allTopics": "Toate temele",
+      "allInstitutions": "Toate instituțiile",
+      "allFormats": "Toate formatele",
+      "reset": "Resetează",
+      "count": "{shown} din {total}",
+      "empty": "Niciun set nu corespunde filtrelor curente."
+    },
+    "topic": {
+      "budget": "Buget",
+      "procurement": "Achiziții",
+      "budget_procurement": "Buget și achiziții"
+    },
+    "fields": {
+      "updated": "Actualizat",
+      "resources": "resurse",
+      "official": "URL oficial",
+      "hfMirror": "Oglindă HF",
+      "showProvenance": "Proveniență →",
+      "hideProvenance": "Ascunde proveniența",
+      "registryIds": "ID-uri sursă registru",
+      "download": "Resursă"
+    },
+    "unknownInstitution": "Instituție neînregistrată",
+    "provenance": "Raft: {shelf} · Registru: {registry} · Instantaneu {generated}"
   },
   "common": {
     "loading": "Se încarcă…",

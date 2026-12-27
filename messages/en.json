@@ -72,7 +72,7 @@
       },
       "methodology": {
         "title": "Methodology",
-        "desc": "Four official sources, zero scraping. COFOG functional classification, OCDS 1.1 standard."
+        "desc": "CKAN shelf and Civic Commons provenance, plus COFOG budget figures and OCDS 1.1 procurement."
       }
     },
     "citizen": {
@@ -271,12 +271,13 @@
     "source": "Source: MTender API (OCDS 1.1) · Updated daily at 04:00 EEST"
   },
   "about": {
-    "kicker": "Platform / §04 · About",
+    "kicker": "Platform / §05 · About",
     "titlePre": "Why budget",
     "titleEm": "transparency",
     "titlePost": "isn't a luxury.",
     "subtitle": "It's a fundamental right. Every citizen pays for this budget — through tax, through VAT, through work. It's elementary to know where the money goes.",
     "ctaMethodology": "Read the methodology →",
+    "ctaCatalogue": "Browse the dataset catalogue →",
     "ctaCohesion": "Cohesion Lab ↗",
     "mission": {
       "eyebrow": "Mission",
@@ -285,37 +286,43 @@
     },
     "sources": {
       "eyebrow": "Data sources",
-      "title": "Four official sources, zero scraping.",
-      "mtender": {
-        "title": "MTender",
-        "site": "e-procurement.gov.md",
-        "desc": "National electronic procurement system. OCDS 1.1 compliance. Daily updates via official API.",
-        "format": "JSON, XML, CSV"
-      },
-      "mof": {
-        "title": "Ministry of Finance",
-        "site": "mf.gov.md",
-        "desc": "Monthly budget execution data, State Budget Law, Citizen's Budget.",
-        "format": "PDF, XLSX → parsed"
-      },
-      "boost": {
-        "title": "BOOST Moldova",
-        "site": "datacatalog.worldbank.org",
-        "desc": "World Bank public expenditure database with multidimensional classification.",
-        "format": "CSV, STATA"
-      },
-      "ccrm": {
-        "title": "Court of Accounts",
-        "site": "ccrm.md",
-        "desc": "Financial and compliance audit reports for public institutions.",
-        "format": "PDF → extracted"
+      "title": "Official catalogues, with provenance.",
+      "lead": "Build-time snapshot of {datasets} budget and procurement datasets from the CohesionLab CKAN shelf, joined to {registry} Civic Commons registry sources. Aggregate state-budget figures on this site stay unchanged.",
+      "registryId": "REGISTRY",
+      "access": "Access",
+      "asOf": "As of",
+      "official": "Official source",
+      "hfMirror": "Hugging Face mirror",
+      "noOfficialUrl": "No official URL recorded",
+      "browseCatalogue": "Open the dataset catalogue →",
+      "items": {
+        "ckan-shelf": {
+          "title": "CKAN shelf",
+          "desc": "Normalized parquet catalog of dataset.gov.md packages and resources, curated by CohesionLab."
+        },
+        "dataset-gov": {
+          "title": "dataset.gov.md",
+          "desc": "National open-data portal. Official CKAN API and package pages for each published dataset."
+        },
+        "budget": {
+          "title": "Budget",
+          "desc": "State-budget and Finance Ministry execution tables used for the aggregate figures on this platform."
+        },
+        "procurement": {
+          "title": "Procurement",
+          "desc": "Public procurement publications, including MTender / OCDS records used by the procurement explorer."
+        },
+        "ccrm": {
+          "title": "Court of Accounts",
+          "desc": "Financial and compliance audit reports for public institutions."
+        }
       }
     },
     "methodology": {
       "eyebrow": "Methodology",
       "title": "How we process the data.",
       "step1Title": "Collection",
-      "step1": "Data is collected automatically via official APIs. No scraping — only agreed sources.",
+      "step1": "Catalogue metadata is pulled at build time from the public CKAN shelf and Civic Commons registry. Aggregate budget figures and MTender snapshots stay on their existing pipelines.",
       "step2Title": "Normalization",
       "step2": "COFOG (UN) functional classification. Current MDL, no inflation adjustment.",
       "step3Title": "Validation",
@@ -329,8 +336,53 @@
       "body": "The platform source is published on GitHub under EUPL-1.2 (European Union Public Licence). Data — under CC0. Contributions are welcome.",
       "github": "GitHub · buget-deschis",
       "license": "EUPL-1.2 licence",
-      "issues": "Issues & roadmap"
+      "issues": "Issues & roadmap",
+      "ckanShelf": "Hugging Face · CKAN shelf",
+      "registry": "Hugging Face · Civic Commons registry"
     }
+  },
+  "openData": {
+    "kicker": "Platform / §04 · Open data",
+    "titlePre": "Budget and procurement",
+    "titleEm": "datasets",
+    "titlePost": ", with provenance.",
+    "subtitle": "{datasets} datasets and {resources} resources from the budget_finance_civic desk of the Moldova CKAN shelf, filtered to budget and procurement publications.",
+    "stats": {
+      "datasets": "Datasets",
+      "datasetsSub": "budget / procurement",
+      "resources": "Resources",
+      "resourcesSub": "files on dataset.gov.md",
+      "desk": "Desk",
+      "deskSub": "CKAN shelf filter",
+      "registry": "Registry",
+      "registrySub": "Civic Commons sources"
+    },
+    "search": {
+      "placeholder": "Search by title, institution, tag, format, or registry ID…",
+      "allTopics": "All topics",
+      "allInstitutions": "All institutions",
+      "allFormats": "All formats",
+      "reset": "Reset",
+      "count": "{shown} of {total}",
+      "empty": "No datasets match the current filters."
+    },
+    "topic": {
+      "budget": "Budget",
+      "procurement": "Procurement",
+      "budget_procurement": "Budget & procurement"
+    },
+    "fields": {
+      "updated": "Last updated",
+      "resources": "resources",
+      "official": "Official URL",
+      "hfMirror": "HF mirror",
+      "showProvenance": "Provenance →",
+      "hideProvenance": "Hide provenance",
+      "registryIds": "Registry source IDs",
+      "download": "Resource"
+    },
+    "unknownInstitution": "Institution not recorded",
+    "provenance": "Shelf: {shelf} · Registry: {registry} · Snapshot {generated}"
   },
   "common": {
     "loading": "Loading…",

@@ -7,7 +7,8 @@ const NAV_ITEMS = [
   { href: '/', key: 'home', num: '01' },
   { href: '/budget', key: 'budget', num: '02' },
   { href: '/procurement', key: 'procurement', num: '03' },
-  { href: '/about', key: 'about', num: '04' },
+  { href: '/open-data', key: 'openData', num: '04' },
+  { href: '/about', key: 'about', num: '05' },
 ] as const;
 
 const LOCALES = [

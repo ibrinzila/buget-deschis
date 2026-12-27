@@ -1,4 +1,6 @@
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { getOpenDataCatalogue } from '@/lib/open-data';
 
 function Eyebrow({ num, children }: { num: string; children: React.ReactNode }) {
   return (
@@ -31,15 +33,13 @@ function Eyebrow({ num, children }: { num: string; children: React.ReactNode }) 
   );
 }
 
-export default function AboutPage() {
-  const t = useTranslations('about');
-
-  const sources = [
-    { key: 'mtender' as const, href: 'https://mtender.gov.md' },
-    { key: 'mof' as const, href: 'https://mf.gov.md' },
-    { key: 'boost' as const, href: 'https://datacatalog.worldbank.org' },
-    { key: 'ccrm' as const, href: 'https://ccrm.md' },
-  ];
+export default async function AboutPage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  const t = await getTranslations({ locale: params.locale, namespace: 'about' });
+  const catalogue = getOpenDataCatalogue();
 
   const steps = [
     { title: t('methodology.step1Title'), body: t('methodology.step1') },
@@ -50,7 +50,6 @@ export default function AboutPage() {
 
   return (
     <div style={{ background: 'var(--paper)' }}>
-      {/* Hero */}
       <section style={{ borderBottom: '1px solid var(--ink)', padding: '56px 0' }}>
         <div className="wrap-narrow">
           <div
@@ -92,6 +91,9 @@ export default function AboutPage() {
             <a className="btn btn-forest" href="#methodology">
               {t('ctaMethodology')}
             </a>
+            <Link className="btn" href="/open-data">
+              {t('ctaCatalogue')}
+            </Link>
             <a
               className="btn"
               href="https://cohesionlab.org"
@@ -104,7 +106,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission */}
       <section style={{ padding: '64px 0', borderBottom: '1px solid var(--ink)' }}>
         <div className="wrap-narrow">
           <Eyebrow num="01">{t('mission.eyebrow')}</Eyebrow>
@@ -128,7 +129,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Data sources */}
       <section
         style={{
           padding: '64px 0',
@@ -143,50 +143,52 @@ export default function AboutPage() {
             style={{
               fontSize: 'var(--fs-h1)',
               fontWeight: 500,
-              margin: '0 0 32px',
+              margin: '0 0 12px',
               letterSpacing: '-0.02em',
             }}
           >
             {t('sources.title')}
           </h2>
+          <p style={{ fontSize: '15px', color: 'var(--ink-2)', margin: '0 0 32px', maxWidth: '720px' }}>
+            {t('sources.lead', {
+              datasets: catalogue.shelf.datasetCount,
+              registry: catalogue.registry.totalSources,
+            })}
+          </p>
           <div
             className="bd-sources"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
+              gridTemplateColumns: 'repeat(5, 1fr)',
               gap: 0,
               border: '1px solid var(--ink)',
               background: 'var(--paper)',
             }}
           >
-            {sources.map((src, i) => (
-              <a
-                key={src.key}
-                href={src.href}
-                target="_blank"
-                rel="noopener noreferrer"
+            {catalogue.sources.map((src, i) => (
+              <article
+                key={src.id}
                 style={{
                   padding: '28px 24px',
-                  borderRight: i < 3 ? '1px solid var(--ink)' : 'none',
+                  borderRight: i < catalogue.sources.length - 1 ? '1px solid var(--ink)' : 'none',
                   display: 'block',
                   color: 'inherit',
-                  textDecoration: 'none',
                 }}
               >
                 <div
                   className="mono"
                   style={{ fontSize: '10px', color: 'var(--ink-3)', marginBottom: '12px' }}
                 >
-                  SURSA · {String(i + 1).padStart(2, '0')}
+                  {t('sources.registryId')} · {src.id}
                 </div>
                 <h3 className="serif" style={{ fontSize: '22px', fontWeight: 500, margin: '0 0 4px' }}>
-                  {t(`sources.${src.key}.title`)}
+                  {t(`sources.items.${src.id}.title`)}
                 </h3>
                 <div
                   className="mono"
                   style={{ fontSize: '11px', color: 'var(--forest)', marginBottom: '12px' }}
                 >
-                  {t(`sources.${src.key}.site`)}
+                  {src.officialHost ?? t('sources.noOfficialUrl')}
                 </div>
                 <p
                   style={{
@@ -196,24 +198,46 @@ export default function AboutPage() {
                     margin: '0 0 12px',
                   }}
                 >
-                  {t(`sources.${src.key}.desc`)}
+                  {t(`sources.items.${src.id}.desc`)}
                 </p>
                 <div
                   style={{
                     fontSize: '11px',
                     color: 'var(--ink-3)',
                     fontFamily: 'var(--mono)',
+                    lineHeight: 1.6,
                   }}
                 >
-                  Format: {t(`sources.${src.key}.format`)}
+                  <div>
+                    {t('sources.access')}: {src.accessStatus ?? '—'}
+                  </div>
+                  <div>
+                    {t('sources.asOf')}: {src.asOf ?? '—'}
+                  </div>
+                  {src.officialUrl && (
+                    <div>
+                      <a href={src.officialUrl} target="_blank" rel="noopener noreferrer">
+                        {t('sources.official')} ↗
+                      </a>
+                    </div>
+                  )}
+                  <div>
+                    <a href={src.hfMirrorUrl} target="_blank" rel="noopener noreferrer">
+                      {t('sources.hfMirror')} ↗
+                    </a>
+                  </div>
                 </div>
-              </a>
+              </article>
             ))}
+          </div>
+          <div style={{ marginTop: '24px' }}>
+            <Link className="btn btn-forest" href="/open-data">
+              {t('sources.browseCatalogue')}
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Methodology + Open Source */}
       <section id="methodology" style={{ padding: '64px 0', borderBottom: '1px solid var(--ink)' }}>
         <div className="wrap">
           <div
@@ -317,6 +341,24 @@ export default function AboutPage() {
                   style={{ justifyContent: 'space-between' }}
                 >
                   {t('openSource.issues')} <span>↗</span>
+                </a>
+                <a
+                  className="btn"
+                  href={catalogue.shelf.hfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ justifyContent: 'space-between' }}
+                >
+                  {t('openSource.ckanShelf')} <span>↗</span>
+                </a>
+                <a
+                  className="btn"
+                  href={catalogue.registry.hfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ justifyContent: 'space-between' }}
+                >
+                  {t('openSource.registry')} <span>↗</span>
                 </a>
               </div>
             </div>
