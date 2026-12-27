@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import Header from '@/components/layout/Header';
@@ -33,6 +33,9 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  // Static pages don't see the middleware locale header. Pin it so client
+  // components (header, catalogue filters) render in the URL locale.
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
@@ -46,7 +49,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
           <main style={{ flex: 1 }}>{children}</main>
           <Footer />

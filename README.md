@@ -19,7 +19,7 @@ npm run dev
 
 Deschideți [http://localhost:3000](http://localhost:3000) — se redirecționează automat la `/ro/`.
 
-Nu sunt necesare variabile de mediu — toate datele sunt incluse în aplicație.
+Nu sunt necesare variabile de mediu. La `npm run dev` / `npm run build`, scriptul `scripts/load-ckan-shelf.mjs` descarcă raftul CKAN (`ckan_catalog.parquet`, `ckan_resources.parquet`) și `registry.json` de pe Hugging Face, apoi scrie `src/data/open-data-catalogue.json`. Dacă descărcarea eșuează, se folosește instantaneul deja comis.
 
 ---
 
@@ -30,6 +30,7 @@ Nu sunt necesare variabile de mediu — toate datele sunt incluse în aplicație
 | Acasă | `/ro/` | Hero, statistici cheie, tendința bugetară |
 | Buget | `/ro/budget` | Treemap pe sectoare COFOG, grafic temporal, tabel detaliat |
 | Achiziții | `/ro/procurement` | Căutare MTender, filtre, tabel licitații |
+| Date deschise | `/ro/open-data` | Catalog CKAN buget/achiziții, cu proveniență |
 | Despre | `/ro/about` | Misiune, surse de date, metodologie |
 
 Disponibil în: **Română** `/ro/` · **Русский** `/ru/` · **English** `/en/`
@@ -108,14 +109,15 @@ writes/day ceiling (one aggregate blob write per batch).
 
 ```
 src/
-├── app/[locale]/          # Pagini (home, budget, procurement, about)
+├── app/[locale]/          # Pagini (home, budget, procurement, open-data, about)
 ├── app/api/               # API routes (budget, procurement)
 ├── components/
 │   ├── charts/            # BudgetTreemap, BudgetTimeSeries, ProcurementBarChart
 │   ├── layout/            # Header, Footer
 │   └── ui/                # StatCard, Badge
 ├── i18n/                  # next-intl routing + request config
-└── lib/                   # Date Moldova (budget-data.ts, procurement-data.ts)
+├── lib/                   # Date Moldova (budget-data.ts, procurement-data.ts, open-data.ts)
+└── data/                  # Instantaneu catalog CKAN + registru Civic Commons
 messages/
 ├── ro.json                # Română
 ├── ru.json                # Русский

@@ -219,8 +219,10 @@
   .bd-flag { grid-template-columns: 1fr !important; }
   .bd-bar-row { grid-template-columns: 1fr !important; gap: 4px !important; }
   .bd-sources { grid-template-columns: 1fr 1fr !important; }
-  .bd-sources > a { border-right: none !important; border-bottom: 1px solid var(--ink); }
+  .bd-sources > a,
+  .bd-sources > article { border-right: none !important; border-bottom: 1px solid var(--ink); }
   .bd-about-split { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .bd-catalogue-row { grid-template-columns: 1fr !important; }
   .bd-tools-grid { grid-template-columns: 1fr !important; }
   .bd-hero-grid { grid-template-columns: 1fr !important; }
 }
@@ -228,4 +230,5 @@
   .bd-summary-5 { grid-template-columns: 1fr !important; }
   .bd-stats-row { grid-template-columns: 1fr !important; }
   .bd-sources { grid-template-columns: 1fr !important; }
+  .bd-catalogue-row { grid-template-columns: 1fr !important; }
 }
